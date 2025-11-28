@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Sprout – Community Item Donation</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-color: #FF7043; /* soft orange */
+    --secondary-color: #66BB6A; /* muted green */
+    --background-light: #E3F2FD; /* soft light blue */
+    --text-dark: #FFFFFF; /* changed to white for gradient */
+    --text-muted: #F0F0F0; /* lighter text */
+    --card-background: rgba(0,0,0,0.3); /* semi-transparent for cards */
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .animated-bg {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    z-index:-2;
+    background: linear-gradient(135deg, #A5D6A7, #81D4FA, #FFCCBC, #FFE082);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+  }
+
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  canvas#particles {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    z-index: -1;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px 40px;
+    background: transparent;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  header img {
+    height: 60px;
+    margin-right: 15px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0;
+  }
+
+  nav {
+    text-align: center;
+    padding: 10px;
+    background: transparent;
+    position: sticky;
+    top: 80px;
+    z-index: 9;
+  }
+
+  nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 700;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--primary-color); }
+
+  .hero {
+    position: relative;
+    padding: 100px 20px;
+    text-align: center;
+    background: transparent;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: 40px auto;
+    overflow: hidden;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .hero button {
+    padding: 14px 35px;
+    font-size: 1.1rem;
+    border-radius: 25px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .hero button.primary-action {
+    background: var(--primary-color);
+    color: white;
+  }
+
+  .hero button.secondary-action {
+    background: var(--secondary-color);
+    color: white;
+  }
+
+  .hero button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+
+  .category-grid {
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 25px;
+  }
+
+  .category-card {
+    padding: 15px;
+    background: var(--card-background);
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 250px;
+  }
+  .category-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+  }
+  .category-card img {
+    width: 100%;
+    height: auto;
+    max-height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .category-card h3 { color: var(--primary-color); margin: 10px 0 15px; }
+
+  #donation-counter {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-top: 15px;
+    color: var(--primary-color);
+  }
+
+  section.section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--secondary-color);
+    color: white;
+    margin-top: 40px;
+  }
+
+  canvas#hero-snow {
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .section h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+
+  .section p {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+  }
+
+  .contact-info {
+    text-align: center;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="animated-bg"></div>
+<canvas id="particles"></canvas>
+
+<header>
+  <img src="https://i.postimg.cc/Z0zwfZ2q/logo-for.jpg" alt="Our Sprout Logo">
+  <h1>Our Sprout</h1>
+</header>
+
+<nav>
+  <a href="#categories">Browse Items</a>
+  <a href="#donate">Donate an Item</a>
+  <a href="#about">About</a>
+  <a href="#contact">Get in Touch</a>
+</nav>
+
+<section class="hero">
+  <canvas id="hero-snow"></canvas>
+  <h1>Turn Your Surplus Into Someone's Solution</h1>
+  <p>Our platform helps match people who have items to give with those who need them most in our local community.</p>
+  <div class="hero-buttons">
+    <button class="primary-action">List an Item to Give</button>
+    <button class="secondary-action">Request or Browse Needs</button>
+  </div>
+  <p id="donation-counter">Items Donated: 0</p>
+</section>
+
+<section id="categories" class="section">
+  <h2>Featured Categories</h2>
+  <p>Ready to give or find an item? Select a category below to get started.</p>
+  <div class="category-grid">
+    <div class="category-card">
+      <img src="https://i.postimg.cc/3WQtL7Vj/household-essentials.jpg" alt="Household Essentials">
+      <h3>Household Essentials</h3>
+      <button>View Needs</button>
+    </div>
+    <div class="category-card">
+      <img src="https://i.postimg.cc/ThvtkGFn/clothing-personal-items.jpg" alt="Clothing & Personal Items">
+      <h3>Clothing & Personal Items</h3>
+      <button>View Needs</button>
+    </div>
+    <div class="category-card">
+      <img src="https://i.postimg.cc/zHkLXJDc/babay-child-itmes.jpg" alt="Baby & Child Items">
+      <h3>Baby & Child Items</h3>
+      <button>View Needs</button>
+    </div>
+    <div class="category-card">
+      <img src="https://i.postimg.cc/fkQ8HZpX/furniture.jpg" alt="Furniture">
+      <h3>Furniture</h3>
+      <button>View Needs</button>
+    </div>
+    <div class="category-card">
+      <img src="https://i.postimg.cc/3WQtL7Vv/electronics.jpg" alt="Electronics">
+      <h3>Electronics</h3>
+      <button>View Needs</button>
+    </div>
+    <div class="category-card">
+      <img src="https://i.postimg.cc/Hj16SHRM/school-supplies.jpg" alt="School Supplies">
+      <h3>School Supplies</h3>
+      <button>View Needs</button>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2>About Our Sprout</h2>
+  <p>This community-driven platform was created to reduce local waste and support people in need by making item exchange simple, safe, and community-focused. Every item shared helps our community grow stronger.</p>
+</section>
+
+<section id="contact" class="section">
+  <h2>Get in Touch</h2>
+  <div class="contact-info">
+    <p>Email: support@oursprout.org</p>
+    <p>Phone: +353 01 234 5678</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Our Sprout Community Platform | Reducing Waste, Growing Hope.</p>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('nav a').forEach(link=>{
+    link.addEventListener('click', e=>{
+      e.preventDefault();
+      document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // Background particles
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  let particlesArray = [];
+
+  class Particle {
+    constructor(){
+      this.x = Math.random()*canvas.width;
+      this.y = Math.random()*canvas.height;
+      this.size = Math.random()*4+1;
+      this.speedX = Math.random()*1-0.5;
+      this.speedY = Math.random()*1-0.5;
+    }
+    update(){
+      this.x+=this.speedX;
+      this.y+=this.speedY;
+      if(this.x<0||this.x>canvas.width) this.speedX*=-1;
+      if(this.y<0||this.y>canvas.height) this.speedY*=-1;
+    }
+    draw(){
+      ctx.fillStyle='rgba(255,255,255,0.6)';
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  function initParticles(){
+    particlesArray=[];
+    for(let i=0;i<100;i++) particlesArray.push(new Particle());
+  }
+
+  function animateParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particlesArray.forEach(p=>{p.update(); p.draw();});
+    requestAnimationFrame(animateParticles);
+  }
+
+  initParticles();
+  animateParticles();
+  window.addEventListener('resize',()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+    initParticles();
+  });
+
+  // Donation Counter
+  let counter=1200;
+  const display=document.getElementById('donation-counter');
+  function increaseCounter(){counter++; display.textContent=`Items Donated: ${counter}`;}
+  setInterval(increaseCounter,5000);
+
+  // Hero Snow
+  const heroCanvas=document.getElementById('hero-snow');
+  const heroCtx=heroCanvas.getContext('2d');
+
+  function resizeHeroCanvas(){
+    heroCanvas.width=window.innerWidth;
+    heroCanvas.height=document.querySelector('.hero').offsetHeight;
+  }
+
+  let heroSnowflakes=[];
+  class HeroSnowflake{
+    constructor(){
+      this.x=Math.random()*heroCanvas.width;
+      this.y=Math.random()*heroCanvas.height;
+      this.radius=Math.random()*3+1;
+      this.speedY=Math.random()*1+0.5;
+      this.speedX=Math.random()*0.5-0.25;
+    }
+    update(){
+      this.y+=this.speedY;
+      this.x+=this.speedX;
+      if(this.y>heroCanvas.height)this.y=0;
+      if(this.x>heroCanvas.width)this.x=0;
+      if(this.x<0)this.x=heroCanvas.width;
+    }
+    draw(){
+      heroCtx.fillStyle='rgba(255,255,255,0.8)';
+      heroCtx.beginPath();
+      heroCtx.arc(this.x,this.y,this.radius,0,Math.PI*2);
+      heroCtx.fill();
+    }
+  }
+
+  function initHeroSnow(){
+    heroSnowflakes=[];
+    for(let i=0;i<100;i++) heroSnowflakes.push(new HeroSnowflake());
+  }
+
+  function animateHeroSnow(){
+    heroCtx.clearRect(0,0,heroCanvas.width,heroCanvas.height);
+    heroSnowflakes.forEach(flake=>{flake.update();flake.draw();});
+    requestAnimationFrame(animateHeroSnow);
+  }
+
+  resizeHeroCanvas();
+  initHeroSnow();
+  animateHeroSnow();
+
+  window.addEventListener('resize',()=>{
+    resizeHeroCanvas();
+    initHeroSnow();
+  });
+
+</script>
+</body>
+</html>
